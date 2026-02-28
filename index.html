@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorry Lisa ❤️</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    font-family:Arial, sans-serif;
+    text-align:center;
+    overflow:hidden;
+    color:white;
+}
+
+.container{
+    position:absolute;
+    top:45%;
+    left:50%;
+    transform:translate(-50%,-50%);
+}
+
+h1{font-size:38px;}
+p{font-size:20px;}
+
+button{
+    padding:12px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:25px;
+    margin:15px;
+    cursor:pointer;
+}
+
+#yesBtn{
+    background:white;
+    color:#ff4e50;
+}
+
+#noBtn{
+    background:black;
+    color:white;
+    position:absolute;
+}
+
+/* Hearts */
+.heart{
+    position:absolute;
+    top:-10px;
+    font-size:20px;
+    animation:fall 5s linear infinite;
+}
+
+@keyframes fall{
+    0%{transform:translateY(0);opacity:1;}
+    100%{transform:translateY(100vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Sorry Lisa ❤️</h1>
+    <p>Mujhse galti ho gayi...<br>
+    Tum meri duniya ho 💕<br>
+    Please mujhe maaf kar do 🥺</p>
+
+    <button id="yesBtn" onclick="yesClick()">Yes 💖</button>
+    <button id="noBtn">No 😜</button>
+</div>
+
+<script>
+const noBtn=document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover",moveButton);
+noBtn.addEventListener("touchstart",moveButton);
+
+function moveButton(){
+    const x=Math.random()*(window.innerWidth-100);
+    const y=Math.random()*(window.innerHeight-50);
+    noBtn.style.left=x+"px";
+    noBtn.style.top=y+"px";
+}
+
+function yesClick(){
+    document.body.innerHTML=`
+    <div style="text-align:center;margin-top:40%;color:white;">
+        <h1>I Love You Lisa ❤️🥰</h1>
+        <p>Thank you for forgiving me 💕<br>
+        Tum meri favorite person ho 😘</p>
+    </div>`;
+}
+
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    document.body.appendChild(heart);
+    setTimeout(()=>{heart.remove();},5000);
+}
+
+setInterval(createHeart,300);
+</script>
+
+</body>
+</html>
